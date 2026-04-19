@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trauma Airway Management — Emergency Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: #13161e;
+    --surface2: #1c2030;
+    --surface3: #222738;
+    --border: #2a3045;
+    --border-light: #323a52;
+    --red: #f03e3e;
+    --red-dim: #7a1c1c;
+    --red-glow: rgba(240,62,62,0.12);
+    --amber: #f59e0b;
+    --amber-glow: rgba(245,158,11,0.1);
+    --green: #22c55e;
+    --green-glow: rgba(34,197,94,0.1);
+    --blue: #4f8ef7;
+    --blue-glow: rgba(79,142,247,0.1);
+    --cyan: #22d3ee;
+    --purple: #a78bfa;
+    --text: #dde3f0;
+    --text-dim: #8b95b0;
+    --muted: #5a6480;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 36px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--amber) 50%, transparent 100%);
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--red-glow);
+    border: 1px solid rgba(240,62,62,0.3);
+    color: var(--red);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .header-badge::before { content: '◉'; font-size: 8px; }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: #fff;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+  header p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* NAV TABS */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    gap: 0;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 13px 16px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.18s;
+    white-space: nowrap;
+    position: relative;
+  }
+  .tab-btn:hover { color: var(--text-dim); }
+  .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
+  .tab-btn.anaes { }
+  .tab-btn.anaes.active { color: var(--purple); border-bottom-color: var(--purple); }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 28px 32px; max-width: 920px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-title.red { color: var(--red); }
+  .section-title.amber { color: var(--amber); }
+  .section-title.cyan { color: var(--cyan); }
+  .section-title.purple { color: var(--purple); }
+
+  /* ALERT BOX */
+  .alert {
+    border-left: 2px solid var(--red);
+    background: var(--red-glow);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 20px;
+  }
+  .alert.amber { border-color: var(--amber); background: var(--amber-glow); }
+  .alert.green { border-color: var(--green); background: var(--green-glow); }
+  .alert.blue { border-color: var(--blue); background: var(--blue-glow); }
+  .alert.purple { border-color: var(--purple); background: rgba(167,139,250,0.08); }
+  .alert h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 7px;
+  }
+  .alert.red h3, .alert h3 { color: var(--red); }
+  .alert.amber h3 { color: var(--amber); }
+  .alert.green h3 { color: var(--green); }
+  .alert.blue h3 { color: var(--blue); }
+  .alert.purple h3 { color: var(--purple); }
+  .alert p, .alert li { font-size: 13px; color: var(--text); line-height: 1.75; }
+  .alert ul { padding-left: 18px; }
+  .alert li + li { margin-top: 3px; }
+
+  /* CARD GRID */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .card:hover { border-color: var(--border-light); background: var(--surface2); }
+  .card-icon { font-size: 24px; margin-bottom: 10px; }
+  .card h3 { font-size: 13px; font-weight: 600; margin-bottom: 9px; letter-spacing: 0.2px; }
+  .card ul { padding-left: 15px; }
+  .card li { font-size: 12px; color: var(--text-dim); line-height: 1.85; }
+  .card li strong { color: var(--text); font-weight: 500; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: background 0.15s;
+    color: var(--text);
+  }
+  .checklist li:hover { background: var(--surface2); }
+  .checklist li.checked { opacity: 0.45; text-decoration: line-through; color: var(--muted); }
+  .checklist li .check-icon {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    font-size: 10px;
+    color: transparent;
+  }
+  .checklist li.checked .check-icon { background: var(--green); border-color: var(--green); color: #fff; }
+  .step-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-bottom: 24px;
+  }
+  .compare-table th {
+    background: var(--surface2);
+    padding: 11px 16px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table th:nth-child(2) { color: var(--amber); }
+  .compare-table th:nth-child(3) { color: var(--cyan); }
+  .compare-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.65;
+    color: var(--text);
+    vertical-align: top;
+  }
+  .compare-table tr:hover td { background: var(--surface); }
+  .tag-pro { background: rgba(34,197,94,0.13); color: var(--green); border-radius: 3px; padding: 1px 7px; font-size: 10px; display: inline-block; margin: 2px 2px 2px 0; }
+  .tag-con { background: rgba(240,62,62,0.13); color: var(--red); border-radius: 3px; padding: 1px 7px; font-size: 10px; display: inline-block; margin: 2px 2px 2px 0; }
+
+  /* DECISION TREE */
+  .decision-tree { margin-bottom: 24px; }
+  .decision-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .decision-node.question { border-color: var(--amber); }
+  .decision-node.action-cric { border-color: var(--red); }
+  .decision-node.action-trac { border-color: var(--cyan); }
+  .decision-node.action-other { border-color: var(--green); }
+  .node-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  .question .node-label { color: var(--amber); }
+  .action-cric .node-label { color: var(--red); }
+  .action-trac .node-label { color: var(--cyan); }
+  .action-other .node-label { color: var(--green); }
+  .decision-node p { font-size: 13px; line-height: 1.65; }
+  .decision-arrow { text-align: center; color: var(--muted); font-size: 18px; margin: 2px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; padding: 4px 0; }
+  .decision-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* STEPS */
+  .steps-list { }
+  .step-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-num.blue { background: var(--cyan); color: var(--bg); }
+  .step-num.purple { background: var(--purple); color: var(--bg); }
+  .step-body h4 { font-size: 13.5px; font-weight: 600; margin-bottom: 5px; }
+  .step-body p { font-size: 12.5px; color: var(--text-dim); line-height: 1.75; }
+  .step-body .tip {
+    font-size: 11.5px;
+    color: var(--amber);
+    background: var(--amber-glow);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 4px;
+    padding: 7px 11px;
+    margin-top: 7px;
+    line-height: 1.6;
+  }
+
+  /* YOUTUBE LINK */
+  .yt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,0,0,0.08);
+    border: 1px solid rgba(255,0,0,0.25);
+    color: #f87171;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .yt-link:hover { background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.45); }
+  .yt-icon { font-size: 16px; }
+
+  /* POST-EVAL */
+  .eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .eval-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .eval-card h4 {
+    font-size: 11px;
+    color: var(--cyan);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .eval-card ul { list-style: none; padding: 0; }
+  .eval-card li { font-size: 12px; color: var(--text-dim); line-height: 1.85; }
+  .eval-card li::before { content: '→ '; color: var(--red); }
+
+  /* TOGGLE DETAILS */
+  .detail-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+  .detail-toggle:hover { border-color: var(--cyan); color: var(--cyan); }
+  .detail-content { display: none; margin-top: 10px; }
+  .detail-content.open { display: block; }
+
+  /* MNEMONICS */
+  .mnemonic-box {
+    background: var(--surface);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  .mnemonic-box h3 {
+    color: var(--amber);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .mnemonic-letter { display: flex; gap: 16px; margin-bottom: 9px; align-items: baseline; }
+  .ml { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; color: var(--red); width: 26px; flex-shrink: 0; }
+  .mw { font-size: 13px; }
+  .mw strong { color: var(--text); font-weight: 600; }
+  .mw span { color: var(--text-dim); }
+
+  /* PROGRESS RESET */
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    float: right;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+
+  /* ANAESTHESIA SPECIAL STYLES */
+  .anaes-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(167,139,250,0.1);
+    border: 1px solid rgba(167,139,250,0.3);
+    color: var(--purple);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+  }
+
+  .drug-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .drug-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+  .drug-card:hover { border-color: var(--purple); }
+  .drug-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--purple);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .drug-class {
+    font-size: 10px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 10px;
+  }
+  .drug-dose {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .drug-notes { font-size: 11.5px; color: var(--text-dim); line-height: 1.7; }
+  .drug-notes strong { color: var(--text); }
+
+  .caveat-box {
+    background: rgba(167,139,250,0.06);
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .caveat-box h4 { font-size: 12px; font-weight: 600; color: var(--purple); margin-bottom: 8px; }
+  .caveat-box p, .caveat-box li { font-size: 12.5px; color: var(--text-dim); line-height: 1.75; }
+  .caveat-box ul { padding-left: 16px; }
+
+  .rsipanel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .rsipanel-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .rsipanel-col h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rsipanel-col li { font-size: 12.5px; color: var(--text-dim); line-height: 1.8; list-style: none; padding-left: 0; }
+  .rsipanel-col li::before { content: '· '; color: var(--purple); font-weight: 700; }
+
+  /* INLINE PILL */
+  .pill {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+  .pill-red { background: rgba(240,62,62,0.15); color: var(--red); }
+  .pill-green { background: rgba(34,197,94,0.15); color: var(--green); }
+  .pill-amber { background: rgba(245,158,11,0.15); color: var(--amber); }
+  .pill-blue { background: rgba(79,142,247,0.15); color: var(--blue); }
+  .pill-purple { background: rgba(167,139,250,0.15); color: var(--purple); }
+
+  @media (max-width: 640px) {
+    header { padding: 20px 18px; }
+    .tab-content { padding: 18px 16px; }
+    .decision-branches { grid-template-columns: 1fr; }
+    .rsipanel { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">ATLS Protocol Reference</div>
+  <h1>Trauma Airway <em>Emergency</em><br>Management</h1>
+  <p>Primary Survey · Cannot Intubate Cannot Oxygenate (CICO) · Surgical Airway Decision Guide</p>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('recognition', this)">① Recognition</button>
+  <button class="tab-btn" onclick="showTab('decision', this)">② Decision Tree</button>
+  <button class="tab-btn" onclick="showTab('compare', this)">③ Cric vs Trac</button>
+  <button class="tab-btn" onclick="showTab('cric', this)">④ Cric Procedure</button>
+  <button class="tab-btn" onclick="showTab('trac', this)">⑤ Trac Procedure</button>
+  <button class="tab-btn" onclick="showTab('prep', this)">⑥ Prep & Equipment</button>
+  <button class="tab-btn anaes" onclick="showTab('anaes', this)">⑦ Anaes Perspective</button>
+  <button class="tab-btn" onclick="showTab('post', this)">⑧ Post-Procedure</button>
+</nav>
+
+<!-- TAB 1: RECOGNITION -->
+<div class="tab-content active" id="tab-recognition">
+  <p class="section-title red">When Is The Airway "Bad"?</p>
+
+  <div class="alert amber">
+    <h3>🟡 Difficult Airway — Failed Intubation Criteria</h3>
+    <p>Declare a <strong>DIFFICULT / FAILED airway</strong> after <strong>2–3 laryngoscopy attempts by best available operator</strong>, OR any time SpO₂ cannot be maintained ≥90% between attempts.</p>
+  </div>
+
+  <div class="mnemonic-box">
+    <h3>MNEMONIC: LEMON — Predict Difficult Laryngoscopy</h3>
+    <div class="mnemonic-letter"><span class="ml">L</span><div class="mw"><strong>Look</strong> <span>— facial trauma, obesity, short neck, large tongue, trismus</span></div></div>
+    <div class="mnemonic-letter"><span class="ml">E</span><div class="mw"><strong>Evaluate 3-3-2</strong> <span>— mouth open 3 fingers, chin 3 fingers, hyoid 2 fingers</span></div></div>
+    <div class="mnemonic-letter"><span class="ml">M</span><div class="mw"><strong>Mallampati</strong> <span>— score III/IV predicts difficulty</span></div></div>
+    <div class="mnemonic-letter"><span class="ml">O</span><div class="mw"><strong>Obstruction</strong> <span>— hematoma, angioedema, foreign body, blood/vomit</span></div></div>
+    <div class="mnemonic-letter"><span class="ml">N</span><div class="mw"><strong>Neck mobility</strong> <span>— c-spine precaution, kyphosis, limited range</span></div></div>
+  </div>
+
+  <p class="section-title red">Hard Signs — Declare Bad Airway NOW</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🩸</div>
+      <h3>Anatomical Disruption</h3>
+      <ul>
+        <li><strong>Massive facial trauma</strong> — Le Fort fractures, midface instability</li>
+        <li><strong>Laryngeal/tracheal injury</strong> — subcutaneous emphysema, crepitus</li>
+        <li><strong>Expanding neck hematoma</strong> — zone II penetrating trauma</li>
+        <li><strong>Burns to face/airway</strong> — singed nasal hairs, carbonaceous sputum</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">📉</div>
+      <h3>Physiological Failure</h3>
+      <ul>
+        <li><strong>SpO₂ &lt;90%</strong> despite BVM + adjuncts</li>
+        <li><strong>Cyanosis</strong> — central, not improving</li>
+        <li><strong>Apnea or agonal breathing</strong></li>
+        <li><strong>GCS ≤8</strong> — cannot protect airway</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>Cannot Intubate Signs</h3>
+      <ul>
+        <li><strong>Trismus / lockjaw</strong> — jaw fracture, tetanus</li>
+        <li><strong>Failed ×2 direct laryngoscopy</strong></li>
+        <li><strong>No glottic view</strong> despite BURP/external manipulation</li>
+        <li><strong>VL failed</strong> — blood, secretions obscuring lens</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>CICO Scenario</h3>
+      <ul>
+        <li><strong>Cannot Intubate, Cannot Oxygenate</strong></li>
+        <li>All rescue airways failed (LMA, i-gel)</li>
+        <li>BVM ventilation impossible</li>
+        <li><strong>→ Surgical airway is mandatory</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert">
+    <h3>⚡ The CICO Rule</h3>
+    <p>Once declared CICO — <strong>do NOT make another intubation attempt.</strong> Every second spent is cerebral ischemia. Declare loudly: <em>"This is a CICO — prepare surgical airway NOW."</em> Call it as a team.</p>
+  </div>
+</div>
+
+<!-- TAB 2: DECISION TREE -->
+<div class="tab-content" id="tab-decision">
+  <p class="section-title red">Surgical Airway Decision Algorithm</p>
+
+  <div class="decision-tree">
+    <div class="decision-node question">
+      <div class="node-label">⚡ Initial Assessment</div>
+      <p><strong>Can you intubate? (≤2 best attempts by best available operator)</strong></p>
+    </div>
+    <div class="decision-arrow">↓ NO (or SpO₂ dropping)</div>
+
+    <div class="decision-node question">
+      <div class="node-label">🫁 Rescue Oxygenation</div>
+      <p><strong>Can you oxygenate with BVM + OPA/NPA? Can supraglottic airway (LMA/i-gel) rescue?</strong></p>
+    </div>
+    <div class="decision-arrow">↓ NO — CICO DECLARED</div>
+
+    <div class="decision-node question">
+      <div class="node-label">🩺 Neck Assessment</div>
+      <p><strong>Assess neck anatomy immediately. Is cricothyroid membrane (CTM) identifiable by palpation or ultrasound?</strong></p>
+    </div>
+    <div class="decision-arrow">↓ BRANCH</div>
+
+    <div class="decision-branches">
+      <div>
+        <div class="decision-node action-cric">
+          <div class="node-label">✂️ → Emergency Cricothyrotomy</div>
+          <p><strong>CTM palpable, no contraindications</strong><br><br>
+          Adult + landmark identifiable → <strong>Scalpel-Bougie-Tube (SBT)</strong> technique preferred<br><br>
+          Target: &lt;60 seconds</p>
+        </div>
+      </div>
+      <div>
+        <div class="decision-node action-trac">
+          <div class="node-label">🔧 → Emergency Tracheotomy</div>
+          <p><strong>CTM obscured, OR specific indications</strong><br><br>
+          Laryngeal fracture, subglottic stenosis, anterior neck mass, surgeon available → <strong>Surgical Tracheotomy</strong><br><br>
+          Time: 3–5 min in experienced hands</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-arrow">↓ CONFIRM PLACEMENT</div>
+    <div class="decision-node action-other">
+      <div class="node-label">✅ Post-Procedure</div>
+      <p>Confirm with ETCO₂ + bilateral chest rise + SpO₂ improvement → Secure tube → CXR → Definitive airway plan</p>
+    </div>
+  </div>
+
+  <div class="alert amber">
+    <h3>🏥 Which Surgeon/Resource to Call</h3>
+    <ul>
+      <li>Emergency physician: perform cric if CT &lt;60 sec skill gap exists</li>
+      <li>ENT or General surgeon: preferred for tracheotomy</li>
+      <li>In rural/no-surgeon setting: cric is default — it is within EP scope</li>
+      <li>Trauma team activation: activate early, call simultaneously</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TAB 3: COMPARISON -->
+<div class="tab-content" id="tab-compare">
+  <p class="section-title">Cricothyrotomy vs Tracheotomy — Head to Head</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>🔴 Emergency Cric</th>
+        <th>🔵 Emergency Tracheotomy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Speed</strong></td>
+        <td>⚡ 30–60 sec (scalpel-bougie)</td>
+        <td>⏱ 3–10 min minimum</td>
+      </tr>
+      <tr>
+        <td><strong>Anatomical target</strong></td>
+        <td>Cricothyroid membrane</td>
+        <td>2nd–3rd tracheal ring</td>
+      </tr>
+      <tr>
+        <td><strong>Operator</strong></td>
+        <td>Emergency physician, any trained clinician</td>
+        <td>Preferably surgeon (ENT, general, trauma)</td>
+      </tr>
+      <tr>
+        <td><strong>Equipment</strong></td>
+        <td>Scalpel, bougie, ETT #6 (or cric kit)</td>
+        <td>Full surgical set, retractors, trach tube</td>
+      </tr>
+      <tr>
+        <td><strong>Indications</strong></td>
+        <td>CICO, any adult with palpable CTM, time-critical</td>
+        <td>Laryngeal fracture, CTM trauma, subglottic pathology, children &lt;12</td>
+      </tr>
+      <tr>
+        <td><strong>Contraindications</strong></td>
+        <td>Laryngeal fracture, children &lt;8–12 y/o, CTM injury</td>
+        <td>No absolute in true CICO (relative: uncontrolled coagulopathy)</td>
+      </tr>
+      <tr>
+        <td><strong>Tube size</strong></td>
+        <td>ETT 6.0 cuffed or cric tube 6.0</td>
+        <td>Cuffed trach tube #6–8</td>
+      </tr>
+      <tr>
+        <td><strong>Pros</strong></td>
+        <td>
+          <span class="tag-pro">Fast</span>
+          <span class="tag-pro">Familiar anatomy</span>
+          <span class="tag-pro">No surgeon needed</span>
+          <span class="tag-pro">Any room</span>
+        </td>
+        <td>
+          <span class="tag-pro">Stable long-term</span>
+          <span class="tag-pro">Lower subglottic stenosis risk long-term</span>
+          <span class="tag-pro">Direct visualization</span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Cons</strong></td>
+        <td>
+          <span class="tag-con">Subglottic stenosis if &gt;72h</span>
+          <span class="tag-con">Smaller tube</span>
+          <span class="tag-con">Displacement risk</span>
+        </td>
+        <td>
+          <span class="tag-con">Slow — not for CICO</span>
+          <span class="tag-con">Needs surgeon + OR ideally</span>
+          <span class="tag-con">More bleeding risk</span>
+          <span class="tag-con">Complex in obese/short neck</span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Convert when?</strong></td>
+        <td colspan="2">Cric should be converted to formal tracheotomy within <strong>24–72 hours</strong> if prolonged ventilation expected</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert blue">
+    <h3>💡 Bottom Line for the ER</h3>
+    <p>In true CICO in the ED: <strong>Cricothyrotomy is your default.</strong> It is faster, requires less equipment, and is within emergency physician scope. Tracheotomy in the ED is reserved for the rare case where cric is anatomically impossible (laryngeal fracture, anterior neck mass, pediatric) AND a surgeon is immediately available.</p>
+  </div>
+</div>
+
+<!-- TAB 4: CRIC PROCEDURE -->
+<div class="tab-content" id="tab-cric">
+  <p class="section-title red">Emergency Cricothyrotomy — Scalpel-Bougie Technique (Preferred)</p>
+
+  <div class="alert amber">
+    <h3>⚠ Target: Airway secured &lt;60 seconds from incision</h3>
+    <p>In CICO, every passing second compounds hypoxic injury. Commit to the procedure — don't hesitate once you've decided.</p>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Position & Landmark</h4>
+        <p>Patient supine, neck slightly extended (in-line stabilization if c-spine risk). Palpate: thyroid cartilage → notch → cricoid → soft dip between = <strong>Cricothyroid Membrane (CTM)</strong>. Stabilize larynx with non-dominant hand.</p>
+        <div class="tip">💡 Tip: Use ULTRASOUND if available — CTM is superficial, easy to visualize in &lt;30 sec. "Snowglobe" sign.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Horizontal Stab Incision</h4>
+        <p>Scalpel #10 or #20. Make a <strong>horizontal (transverse) stab incision</strong> directly through skin AND CTM, ~1.5–2 cm wide. Aimed <strong>caudally</strong> (downward) to avoid superior laryngeal vessels.</p>
+        <div class="tip">💡 "Stab and drag" — one confident motion. Don't saw — commit.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Hook & Hold</h4>
+        <p>Insert a tracheal hook (or hook the inferior thyroid cartilage with a finger) to <strong>stabilize and retract the incision open cephalad</strong>. This prevents the membrane from collapsing or the incision from being lost.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Bougie Insertion</h4>
+        <p>Insert a <strong>gum-elastic bougie</strong> (or introducer) through the incision <strong>into the trachea, caudally</strong>. Advance carefully. If correct, you may feel tracheal clicks and resistance at the carina (~20–25 cm).</p>
+        <div class="tip">💡 Clicks = correct. Resistance immediately = likely esophageal — reposition.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Tube Over Bougie</h4>
+        <p>Thread a <strong>cuffed ETT size 6.0</strong> (or cric tube 6.0) over the bougie, rotating 90° counterclockwise to ease passage through the incision. Advance to 5–7 cm depth.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Remove Bougie, Inflate Cuff, Ventilate</h4>
+        <p>Withdraw bougie while holding tube firmly. Inflate cuff with <strong>10 mL air</strong>. Attach BVM and ventilate. Confirm immediately.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <h4>Confirm & Secure</h4>
+        <p>ETCO₂ waveform, bilateral chest rise, SpO₂ rise. Secure tube with tape/sutures. Note the time. Plan conversion to formal tracheotomy within 24–72h if ongoing ventilation needed.</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://www.youtube.com/results?search_query=emergency+cricothyrotomy+scalpel+bougie+technique" target="_blank" class="yt-link">
+    <span class="yt-icon">▶</span> SEARCH YOUTUBE: Emergency Cricothyrotomy Scalpel-Bougie Technique
+  </a>
+  <br>
+  <a href="https://www.youtube.com/results?search_query=cricothyrotomy+procedure+ATLS+simulation" target="_blank" class="yt-link" style="margin-top:8px">
+    <span class="yt-icon">▶</span> SEARCH YOUTUBE: Cricothyrotomy ATLS Simulation
+  </a>
+</div>
+
+<!-- TAB 5: TRACHEOTOMY PROCEDURE -->
+<div class="tab-content" id="tab-trac">
+  <p class="section-title cyan">Emergency Surgical Tracheotomy Procedure</p>
+
+  <div class="alert amber">
+    <h3>⚠ Emergency Tracheotomy — When Cric Is Not Possible</h3>
+    <p>This is a <strong>surgeon-led procedure</strong> whenever possible. In true CICO where cric is contraindicated and a surgeon is present, this is performed in the ER/trauma bay. It is NOT a first-line ED procedure for most emergency physicians.</p>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-num blue">1</div>
+      <div class="step-body">
+        <h4>Position</h4>
+        <p>Supine, shoulder roll to extend neck (if c-spine cleared or inline stabilization maintained). Identify midline. Palpate sternal notch, cricoid, thyroid gland.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num blue">2</div>
+      <div class="step-body">
+        <h4>Vertical Midline Skin Incision</h4>
+        <p>2–4 cm vertical incision from below the cricoid to above the sternal notch, directly in the midline. <strong>Vertical incision is preferred in emergencies</strong> for speed and midline orientation.</p>
+        <div class="tip">💡 Vertical skin incision = faster, less bleeding, better access in obese necks.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num blue">3</div>
+      <div class="step-body">
+        <h4>Dissect to Trachea</h4>
+        <p>Bluntly dissect through platysma and strap muscles (sternohyoid, sternothyroid) using Metzenbaum scissors or finger. <strong>Retract laterally, not medially</strong>. Identify the isthmus of thyroid gland — divide between clamps if overlying 2nd–3rd ring.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num blue">4</div>
+      <div class="step-body">
+        <h4>Enter Trachea at 2nd–3rd Ring</h4>
+        <p>Hook the 1st tracheal ring with a tracheal hook to stabilize. Make a <strong>horizontal incision between rings 2 and 3</strong>. In true emergency, a vertical tracheal incision through 2 rings is acceptable. Use tracheal spreader/dilator to open the lumen.</p>
+        <div class="tip">💡 Do NOT enter above ring 1 — subglottic stenosis risk. Do NOT enter below ring 4 — innominate artery risk.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num blue">5</div>
+      <div class="step-body">
+        <h4>Insert Tracheotomy Tube</h4>
+        <p>Insert a <strong>cuffed trach tube #6–8</strong> with the obturator in place, directing it caudally and posteriorly. Remove obturator immediately. Inflate cuff with 5–10 mL air.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num blue">6</div>
+      <div class="step-body">
+        <h4>Connect & Ventilate</h4>
+        <p>Attach to BVM → ventilate → confirm ETCO₂ and bilateral chest rise. Secure trach tube with sutures AND twill tape/holder.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num blue">7</div>
+      <div class="step-body">
+        <h4>Hemostasis & Wound Care</h4>
+        <p>Control bleeding with electrocautery or suture ligatures. Pack if needed. Do NOT close skin tightly — leave slightly open to prevent subcutaneous emphysema. Apply sterile dressing.</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://www.youtube.com/results?search_query=emergency+surgical+tracheotomy+procedure+trauma" target="_blank" class="yt-link">
+    <span class="yt-icon">▶</span> SEARCH YOUTUBE: Emergency Surgical Tracheotomy Trauma
+  </a>
+  <br>
+  <a href="https://www.youtube.com/results?search_query=percutaneous+tracheostomy+vs+surgical+tracheotomy" target="_blank" class="yt-link" style="margin-top:8px">
+    <span class="yt-icon">▶</span> SEARCH YOUTUBE: Percutaneous vs Surgical Tracheotomy
+  </a>
+</div>
+
+<!-- TAB 6: PREP & EQUIPMENT -->
+<div class="tab-content" id="tab-prep">
+  <p class="section-title">Pre-Procedure Preparation</p>
+
+  <button class="reset-btn" onclick="resetChecklist()">↺ Reset Checklist</button>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
+    <div>
+      <p class="section-title red" style="font-size:9px;margin-bottom:10px">🔴 CRIC Equipment Checklist</p>
+      <ul class="checklist" id="cric-checklist">
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">AIRWAY</span> Scalpel handle + #10 or #20 blade</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">AIRWAY</span> Gum-elastic bougie (or Frova introducer)</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">AIRWAY</span> Cuffed ETT 6.0 (or cric tube 6.0)</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">AIRWAY</span> Tracheal hook or curved hemostat</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">AIRWAY</span> 10 mL syringe for cuff inflation</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">MONITOR</span> ETCO₂ capnography attached</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">MONITOR</span> SpO₂ probe on patient</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">VENTIL</span> BVM + 100% O₂ connected</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">SECURE</span> Tape / suture to secure tube</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">ASEPTIC</span> Betadine or chlorhexidine swab</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">ASEPTIC</span> Sterile gloves (urgent: non-sterile acceptable)</li>
+      </ul>
+    </div>
+    <div>
+      <p class="section-title cyan" style="font-size:9px;margin-bottom:10px">🔵 Tracheotomy Equipment Checklist</p>
+      <ul class="checklist" id="trac-checklist">
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">AIRWAY</span> Tracheotomy tube cuffed #6–8</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">AIRWAY</span> Tracheal dilator / spreader</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">AIRWAY</span> Tracheal hook(s) ×2</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">SURG</span> Scalpel + Metzenbaum scissors</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">SURG</span> Army-Navy or Weitlaner retractors</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">SURG</span> Curved hemostats ×4</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">SURG</span> Suction (Yankauer) + suction catheter</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">SURG</span> Electrocautery / bovie</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">SURG</span> Absorbable suture + silk suture</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">MONITOR</span> ETCO₂, SpO₂, arterial line if possible</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">LIGHT</span> Good lighting / headlamp</li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="step-tag">TEAM</span> Surgeon + assistant + scrub nurse</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+  <p class="section-title">Team Roles During Surgical Airway</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">👨‍⚕️</div>
+      <h3>Proceduralist</h3>
+      <ul><li>EP or Surgeon performing the airway</li><li>Calls steps aloud for team awareness</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">👩‍⚕️</div>
+      <h3>Airway Assistant</h3>
+      <ul><li>Passes instruments in order</li><li>Stabilizes patient's head/neck</li><li>Manages BVM between steps</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Monitor/Recorder</h3>
+      <ul><li>Calls SpO₂ aloud every 30 sec</li><li>Documents SpO₂, HR, BP in real time</li><li>Preps ETCO₂ for immediate confirmation</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">💉</div>
+      <h3>Medication/IV</h3>
+      <ul><li>Maintains IV access</li><li>Gives sedation/analgesia post-procedure</li><li>Blood, fluids if hemorrhagic shock</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 7: ANAESTHESIA PERSPECTIVE -->
+<div class="tab-content" id="tab-anaes">
+  <div class="anaes-badge">💜 Anaesthesia Attending Perspective</div>
+
+  <p class="section-title purple">RSI in the Trauma Patient — Pre-Oxygenation & Induction</p>
+
+  <div class="alert purple">
+    <h3>The Anaesthesia Attendant's First Question</h3>
+    <p>Before touching drugs: <strong>Is this airway manageable awake?</strong> In a cooperative, stable trauma patient with a suspected difficult airway, consider awake fibre-optic intubation (AFOI) first. In an obtunded, CICO-bound patient, that window is gone — you're doing RSI and having the surgical airway ready simultaneously.</p>
+  </div>
+
+  <p class="section-title purple" style="margin-top:4px">Pre-Oxygenation Strategies</p>
+  <div class="rsipanel">
+    <div class="rsipanel-col">
+      <h4>Standard Pre-Ox (SpO₂ ≥95%)</h4>
+      <ul>
+        <li>BVM at 15 L/min FiO₂ 100% × 3–5 min</li>
+        <li>NIV/CPAP mask if available — improves FRC</li>
+        <li>Target ETCO₂ &lt;35 before induction</li>
+        <li>Head-of-bed 20–30° if no c-spine injury</li>
+        <li>Ramping in obese patients — ear-to-sternal-notch level</li>
+      </ul>
+    </div>
+    <div class="rsipanel-col">
+      <h4>Desaturating / Compromised Patient</h4>
+      <ul>
+        <li>High-flow nasal O₂ (HFNO) 60–70 L/min during laryngoscopy — apnoeic oxygenation</li>
+        <li>Flush-rate O₂ via nasal cannula under BVM mask</li>
+        <li>Suction before induction — blood, vomit, secretions</li>
+        <li>Set SpO₂ abort threshold: &lt;93% → stop, ventilate</li>
+        <li>NEVER induce if SpO₂ &lt;90% without surgical airway immediately ready</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-title purple">RSI Drug Selection — Anaesthesia Perspective</p>
+
+  <div class="drug-grid">
+    <div class="drug-card">
+      <div class="drug-name">KETAMINE</div>
+      <div class="drug-class">Dissociative / Induction agent</div>
+      <div class="drug-dose">1–2 mg/kg IV</div>
+      <div class="drug-notes">
+        <strong>Preferred in haemodynamic instability.</strong> Maintains sympathetic tone — BP and HR preserved. Bronchodilator. Preserves airway reflexes partially. Avoid in TBI with raised ICP (controversial — data now more permissive). Safe in hypotension from haemorrhage.
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-name">ROCURONIUM</div>
+      <div class="drug-class">Non-depolarising NMBA</div>
+      <div class="drug-dose">1.2 mg/kg IV (RSI dose)</div>
+      <div class="drug-notes">
+        <strong>First-line NMBA for RSI when sugammadex available.</strong> Onset ~60 sec at 1.2 mg/kg. Fully reversible with sugammadex 16 mg/kg — crucial if CICO after induction ("can't intubate, drug wore off" rescue). No fasciculations, no K⁺ rise.
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-name">SUCCINYLCHOLINE</div>
+      <div class="drug-class">Depolarising NMBA</div>
+      <div class="drug-dose">1.5 mg/kg IV</div>
+      <div class="drug-notes">
+        Ultrashort acting (~9–12 min) — auto-reversal if CICO. <strong>Avoid if:</strong> burns &gt;24h, crush injury &gt;24h, known hyperK⁺, myopathy, pseudocholinesterase deficiency, penetrating eye injury. Raises serum K⁺ by ~0.5 mEq/L in normal patients.
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-name">PROPOFOL</div>
+      <div class="drug-class">IV induction agent</div>
+      <div class="drug-dose">1–2 mg/kg IV (reduce in shock)</div>
+      <div class="drug-notes">
+        <strong>Avoid or use with extreme caution in haemodynamic compromise.</strong> Vasodilator + negative inotrope — can precipitate cardiac arrest in hypovolaemia. If used: 0.5–1 mg/kg maximum, preload with 500 mL crystalloid. Better for normotensive patients.
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-name">FENTANYL</div>
+      <div class="drug-class">Opioid / Blunting agent</div>
+      <div class="drug-dose">1–3 mcg/kg IV (slow bolus)</div>
+      <div class="drug-notes">
+        <strong>Laryngoscopy response blunting</strong> — especially in TBI (reduces ICP spike from laryngoscopy). Give 2–3 min before induction. Avoid in haemodynamic compromise — reduces sympathetic drive. Useful adjunct to ketamine in high-ICP trauma.
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-name">SUGAMMADEX</div>
+      <div class="drug-class">Reversal agent (rocuronium)</div>
+      <div class="drug-dose">16 mg/kg IV (CICO rescue)</div>
+      <div class="drug-notes">
+        <strong>Must be immediately available if rocuronium used.</strong> Full reversal in ~3 min at 16 mg/kg. Cost is not a reason to withhold in CICO. If sugammadex unavailable, consider succinylcholine instead of rocuronium for RSI.
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <p class="section-title purple">Anaesthesia Caveats — Trauma-Specific</p>
+
+  <div class="caveat-box">
+    <h4>🧠 TBI (Traumatic Brain Injury)</h4>
+    <ul>
+      <li>Avoid hypoxia (SpO₂ &lt;95%) AND hypotension (MAP &lt;80) — both worsen secondary injury</li>
+      <li>Ketamine now considered safe or even protective in TBI — does not reliably raise ICP in ventilated patients</li>
+      <li>Blunt laryngoscopy response with fentanyl 1–3 mcg/kg or lignocaine 1.5 mg/kg IV 2 min before</li>
+      <li>Avoid succinylcholine if raised ICP suspected (fasciculations transiently raise ICP)</li>
+      <li>Maintain normocapnia after intubation — ETCO₂35–40 mmHg</li>
+    </ul>
+  </div>
+
+  <div class="caveat-box">
+    <h4>🩸 Haemorrhagic Shock (Class III/IV)</h4>
+    <ul>
+      <li>Crash induction may be warranted — minimal/no induction agent if GCS &lt;8 and no response</li>
+      <li>Ketamine 0.5–1 mg/kg if any induction agent required</li>
+      <li>Succinylcholine or rocuronium — both acceptable; confirm K⁺ if time permits</li>
+      <li>Prepare vasopressor (noradrenaline push-dose: 10–20 mcg IV boluses PRN)</li>
+      <li>Permissive hypotension pre-airway: MAP 50–65 acceptable until bleeding controlled — but secure airway quickly</li>
+    </ul>
+  </div>
+
+  <div class="caveat-box">
+    <h4>🚑 Rapid Sequence Induction (RSI) — Sequence Checklist</h4>
+    <ul>
+      <li><strong>P</strong> — Pre-oxygenate (FiO₂ 100%, ≥3 min or 8 vital capacity breaths)</li>
+      <li><strong>P</strong> — Prepare (suction on, BVM ready, surgical airway standby, drugs drawn)</li>
+      <li><strong>P</strong> — Pre-medicate (fentanyl/lignocaine if indicated)</li>
+      <li><strong>I</strong> — Induce (induction agent + NMBA simultaneously)</li>
+      <li><strong>P</strong> — Position (sniffing/ramped, BURP/OELM as needed)</li>
+      <li><strong>P</strong> — Pass the tube (laryngoscopy — DL or VL, first attempt best attempt)</li>
+      <li><strong>P</strong> — Post-intubation care (confirm ETCO₂, lung-protective settings, sedation)</li>
+    </ul>
+  </div>
+
+  <hr>
+  <p class="section-title purple">Post-Intubation Ventilation — Initial Settings</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🫁</div>
+      <h3>Lung-Protective Strategy</h3>
+      <ul>
+        <li><strong>Tidal Volume:</strong> 6–8 mL/kg ideal body weight</li>
+        <li><strong>PEEP:</strong> 5–8 cmH₂O (higher if ARDS risk)</li>
+        <li><strong>FiO₂:</strong> Start 100%, titrate to SpO₂ 94–98%</li>
+        <li><strong>Rate:</strong> 12–16 /min; adjust to ETCO₂ 35–40</li>
+        <li><strong>Plateau pressure:</strong> &lt;30 cmH₂O</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧪</div>
+      <h3>First 15 Min Labs</h3>
+      <ul>
+        <li>ABG — confirm gas exchange, acid-base</li>
+        <li>Hb/Hct + coags — ongoing haemorrhage</li>
+        <li>Lactate — perfusion status</li>
+        <li>iCa²⁺ — massive transfusion (hypocalcaemia common)</li>
+        <li>K⁺ — especially if succinylcholine used</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">💊</div>
+      <h3>Post-Intubation Sedation</h3>
+      <ul>
+        <li><strong>Sedation:</strong> Midazolam 0.05 mg/kg IV or propofol infusion</li>
+        <li><strong>Analgesia:</strong> Fentanyl 1–2 mcg/kg/h infusion</li>
+        <li><strong>Ketamine:</strong> Sub-dissociative 0.1–0.3 mg/kg/h as adjunct</li>
+        <li>Avoid over-sedation — worsens hypotension</li>
+        <li>Target RASS –1 to –2 in haemodynamically stable</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚠️</div>
+      <h3>Anaes-Specific Pitfalls</h3>
+      <ul>
+        <li>Always confirm tube <strong>before</strong> reverting to spontaneous breathing in a surgical airway patient</li>
+        <li>Difficult airway ≠ difficult surgical airway — assess CTM again when stable</li>
+        <li>Brief the ICU team: tube type, depth, NMBA used and timing, fluids given</li>
+        <li>Document failed attempt details — essential for future anaesthetics</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert purple">
+    <h3>📞 The Anaesthesia Attending's Call to Action in CICO</h3>
+    <p>
+      When called to CICO: <strong>Do not take over laryngoscopy unless you can genuinely add value.</strong> Assess rapidly — can video laryngoscopy or fibre-optic change the game? If not, loudly declare surgical airway to the team and assist by managing drugs and haemodynamics while the EP or surgeon performs the cric. Your role is systemic: keep the blood pressure up, reverse the NMBA if needed, and brief the ICU team on what's coming.
+    </p>
+  </div>
+
+  <a href="https://www.youtube.com/results?search_query=RSI+trauma+airway+anaesthesia+difficult+airway" target="_blank" class="yt-link">
+    <span class="yt-icon">▶</span> SEARCH YOUTUBE: RSI Trauma Airway Anaesthesia Difficult Airway
+  </a>
+  <br>
+  <a href="https://www.youtube.com/results?search_query=sugammadex+CICO+rescue+rocuronium+reversal" target="_blank" class="yt-link" style="margin-top:8px">
+    <span class="yt-icon">▶</span> SEARCH YOUTUBE: Sugammadex CICO Rescue Rocuronium Reversal
+  </a>
+</div>
+
+<!-- TAB 8: POST-PROCEDURE -->
+<div class="tab-content" id="tab-post">
+  <p class="section-title">Post-Procedure Evaluation</p>
+
+  <div class="eval-grid">
+    <div class="eval-card">
+      <h4>🫁 Ventilation</h4>
+      <ul>
+        <li>ETCO₂ waveform present?</li>
+        <li>Bilateral chest rise equal?</li>
+        <li>Auscultate: both axillae</li>
+        <li>No gastric bubbling sounds</li>
+        <li>Tidal volumes appropriate</li>
+      </ul>
+    </div>
+    <div class="eval-card">
+      <h4>📈 Oxygenation</h4>
+      <ul>
+        <li>SpO₂ rising toward ≥95%</li>
+        <li>Cyanosis resolving</li>
+        <li>ABG at 10–15 min</li>
+        <li>PaO₂ / FiO₂ ratio trending up</li>
+      </ul>
+    </div>
+    <div class="eval-card">
+      <h4>🔒 Tube Security</h4>
+      <ul>
+        <li>Cuff inflated — check pressure (&lt;30 cmH₂O)</li>
+        <li>Tube secured with tape + suture</li>
+        <li>Mark depth at skin</li>
+        <li>No tube migration on movement</li>
+      </ul>
+    </div>
+    <div class="eval-card">
+      <h4>🩻 Imaging</h4>
+      <ul>
+        <li>Portable CXR immediately</li>
+        <li>Tube tip: 2–3 cm above carina</li>
+        <li>No pneumothorax</li>
+        <li>No pneumomediastinum</li>
+      </ul>
+    </div>
+    <div class="eval-card">
+      <h4>🩸 Hemostasis</h4>
+      <ul>
+        <li>Active bleeding from wound?</li>
+        <li>Pack if needed, plan for OR</li>
+        <li>Check Hb/Hct in trauma</li>
+        <li>INR/platelets if coagulopathy</li>
+      </ul>
+    </div>
+    <div class="eval-card">
+      <h4>🧠 Neuro</h4>
+      <ul>
+        <li>GCS improving after oxygenation?</li>
+        <li>Pupils equal and reactive?</li>
+        <li>Plan sedation — not too deep</li>
+        <li>Consider head CT once airway secured</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <p class="section-title">Complications to Watch For</p>
+  <div class="alert">
+    <h3>🔴 Early Complications (&lt;24h)</h3>
+    <ul>
+      <li><strong>Esophageal placement</strong> — absent ETCO₂, SpO₂ not improving, gastric gurgling → remove immediately, retry</li>
+      <li><strong>Right main stem intubation</strong> — unilateral chest rise, L lung silent → pull tube back 1–2 cm</li>
+      <li><strong>Subcutaneous emphysema</strong> — crepitus tracking up neck → check tube position, consider pneumothorax</li>
+      <li><strong>Hemorrhage</strong> — from anterior jugular veins, thyroid vessels → pressure, cautery, OR</li>
+      <li><strong>Tube displacement/decannulation</strong> — especially in first 72h before tract forms → keep spare tube at bedside</li>
+      <li><strong>False passage</strong> — bougie or tube into paratracheal tissue → no ETCO₂, remove and retry</li>
+    </ul>
+  </div>
+
+  <div class="alert amber">
+    <h3>🟡 Late Complications (&gt;72h)</h3>
+    <ul>
+      <li><strong>Subglottic stenosis</strong> — most significant for cric left &gt;72h → plan formal tracheotomy</li>
+      <li><strong>Tracheomalacia / tracheal stenosis</strong> — high cuff pressure (&gt;30 cmH₂O) → use cuff pressure manometer</li>
+      <li><strong>Tracheoinnominate fistula</strong> — sentinel bleed in high-pressure trach → surgical emergency</li>
+      <li><strong>Granuloma formation</strong> — at stoma site, managed by ENT outpatient</li>
+      <li><strong>Infection / wound breakdown</strong> — wound care, antibiotics</li>
+    </ul>
+  </div>
+
+  <div class="alert green">
+    <h3>✅ Disposition Checklist</h3>
+    <ul>
+      <li>ICU admission — all surgical airway patients require ICU-level monitoring</li>
+      <li>Formal tracheotomy planned within 24–72h if cric was performed</li>
+      <li>ENT / Head & Neck surgery consulted</li>
+      <li>Family informed and consented retrospectively</li>
+      <li>Procedure documented in notes including indication, attempts, confirmation</li>
+      <li>Trauma team / general surgery aware and signed off</li>
+    </ul>
+  </div>
+
+  <a href="https://www.youtube.com/results?search_query=post+cricothyrotomy+care+complications+management" target="_blank" class="yt-link">
+    <span class="yt-icon">▶</span> SEARCH YOUTUBE: Post-Cricothyrotomy Care & Complications
+  </a>
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const icon = el.querySelector('.check-icon');
+    icon.textContent = el.classList.contains('checked') ? '✓' : '✓';
+    icon.style.color = el.classList.contains('checked') ? '#fff' : '';
+  }
+
+  function resetChecklist() {
+    document.querySelectorAll('.checklist li').forEach(li => {
+      li.classList.remove('checked');
+      const icon = li.querySelector('.check-icon');
+      icon.style.color = '';
+    });
+  }
+
+  function toggleDetail(btn) {
+    const content = btn.nextElementSibling;
+    content.classList.toggle('open');
+    btn.textContent = content.classList.contains('open') ? '▲ Hide Details' : '▼ Show Details';
+  }
+</script>
+</body>
+</html>
